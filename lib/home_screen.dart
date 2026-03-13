@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: HomeScreen(),
+  ));
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Home Screen")),
+      body: Center(
+        child: ElevatedButton(
+          child: const Text("View Product"),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const DetailScreen(
+                  productName: "Fresh Matooke",
+                  price: 15000,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+// Step 1: Add parameters to the receiving screen
+class DetailScreen extends StatelessWidget {
+  final String productName;
+  final double price;
+
+  const DetailScreen({
+    super.key,
+    required this.productName,
+    required this.price,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(productName)),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'Product: $productName',
+              style: const TextStyle(fontSize: 24),
+            ),
+            Text(
+              'Price: UGX ${price.toStringAsFixed(0)}',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
